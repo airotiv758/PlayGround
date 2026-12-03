@@ -71,27 +71,40 @@
       if(sc.id==='lago'){for(let x=1;x<W;x+=5){fillRect(c,x*T+2,((x*7)%H)*T+4,7,2,'#60948a');fillRect(c,x*T+5,((x*7)%H)*T+8,4,2,'#60948a')}}
       if(sc.id==='noite'){for(let i=0;i<34;i++){let x=(i*47+13)%canvas.width,y=(i*71+9)%canvas.height;fillRect(c,x,y,2,2,i%3?'#a1a2a3':'#d7c774')}}
       for(let x=0;x<W;x++){fillRect(c,x*T,0,T,2,'#19251b');fillRect(c,x*T,(H-1)*T,T,2,'#19251b')}for(let y=0;y<H;y++){fillRect(c,0,y*T,2,T,'#19251b');fillRect(c,(W-1)*T,y*T,2,T,'#19251b')}
+      drawSceneCritters(c,sc);
+    }
+    function drawSceneCritters(c,sc){
+      const at=(gx,gy,ox,oy,w,h,color)=>fillRect(c,gx*T+ox,gy*T+oy,w,h,color);
+      if(sc.id==='jardim'){
+        at(3,3,4,7,18,12,'#272b2c');at(3,3,5,5,15,12,'#e95e55');at(3,3,11,5,3,12,'#272b2c');at(3,3,7,7,3,3,'#f8e9ba');at(3,3,15,10,3,3,'#f8e9ba');at(3,3,7,14,3,2,'#272b2c');at(3,3,16,14,3,2,'#272b2c');
+        at(22,4,4,6,14,8,'#e8b94f');at(22,4,6,3,5,4,'#d7e9d8');at(22,4,12,3,5,4,'#d7e9d8');at(22,4,7,8,2,2,'#26312c');at(22,4,13,8,2,2,'#26312c');at(22,4,8,14,2,4,'#3b3024');at(22,4,13,14,2,4,'#3b3024');
+      }else if(sc.id==='lago'){
+        at(22,4,0,13,27,5,'#527c62');at(22,4,6,6,15,9,'#70c66a');at(22,4,5,3,5,5,'#8de277');at(22,4,17,3,5,5,'#8de277');at(22,4,7,5,2,2,'#173b39');at(22,4,18,5,2,2,'#173b39');at(22,4,11,10,6,2,'#e3ca79');
+        at(3,14,3,6,17,9,'#eeaa64');at(3,14,0,8,6,5,'#f1c97a');at(3,14,18,4,7,5,'#f1c97a');at(3,14,8,8,2,2,'#263b3b');
+      }else{
+        at(22,3,3,4,19,19,'#263044');at(22,3,5,2,6,8,'#a98b63');at(22,3,14,2,6,8,'#a98b63');at(22,3,5,7,15,12,'#8b704f');at(22,3,7,8,4,5,'#f0dfab');at(22,3,14,8,4,5,'#f0dfab');at(22,3,8,9,2,3,'#253044');at(22,3,15,9,2,3,'#253044');at(22,3,11,13,3,3,'#eab65d');
+        [[4,4],[8,14],[18,12]].forEach(([gx,gy])=>{at(gx,gy,6,6,7,7,'#e5d77b');at(gx,gy,4,8,2,3,'#f2e89c');at(gx,gy,13,8,2,3,'#f2e89c')});
+      }
+    }
+    // Sprites em pixel art inspiradas nas artes enviadas pelo usuário.
+    // A cabeça muda de direção e as cores acompanham a skin equipada.
+    function drawRealSnake(c,p,head=false,tail=false){
+      const x=p.x*T,y=p.y*T;
+      if(head){
+        fillRect(c,x+1,y+1,14,14,'#26342e');
+        fillRect(c,x+2,y+2,12,12,skin().head); fillRect(c,x+3,y+3,10,10,skin().body);
+        let eyes;if(dir==='right')eyes=[[10,3],[10,9]];else if(dir==='left')eyes=[[3,3],[3,9]];else if(dir==='up')eyes=[[4,3],[10,3]];else eyes=[[4,10],[10,10]];
+        eyes.forEach(([ex,ey])=>{fillRect(c,x+ex,y+ey,3,3,'#fff5d5');fillRect(c,x+ex+1,y+ey+1,1,2,'#26332c')});
+        fillRect(c,x+(dir==='right'?13:dir==='left'?1:5),y+(dir==='down'?13:dir==='up'?1:5),dir==='left'||dir==='right'?2:6,dir==='left'||dir==='right'?6:2,skin().accent);
+      }else{
+        fillRect(c,x+1,y+2,14,12,skin().body);
+        fillRect(c,x+5,y+3,6,10,skin().accent);
+        fillRect(c,x+3,y+4,2,2,skin().head);fillRect(c,x+11,y+10,2,2,skin().head);
+        if(tail){fillRect(c,x+6,y+3,4,10,skin().body);fillRect(c,x+7,y+11,2,4,'#26342e')}
+      }
     }
     function drawWorm(c,list,activeSkin=skin()){
-      list.forEach((p,i)=>{
-        const x=p.x*T,y=p.y*T,last=i===list.length-1;
-        fillRect(c,x+1,y+1,14,14,'#303d50');
-        if(i===0){
-          fillRect(c,x+4,y+2,8,12,activeSkin.body);fillRect(c,x+6,y+2,4,12,activeSkin.accent);
-          const eye='#cfff65';let eyes=[];
-          if(dir==='right')eyes=[[10,4],[10,10]];else if(dir==='left')eyes=[[4,4],[4,10]];else if(dir==='up')eyes=[[4,4],[10,4]];else eyes=[[4,10],[10,10]];
-          eyes.forEach(([ex,ey])=>fillRect(c,x+ex,y+ey,2,2,eye));
-          if(dir==='right')fillRect(c,x+14,y+7,2,2,'#4a2428');else if(dir==='left')fillRect(c,x,y+7,2,2,'#4a2428');else if(dir==='up')fillRect(c,x+7,y,2,2,'#4a2428');else fillRect(c,x+7,y+14,2,2,'#4a2428');
-        }else if(last){
-          const prev=list[i-1],horizontal=prev.y===p.y;
-          if(horizontal){fillRect(c,x+2,y+4,12,8,activeSkin.body);fillRect(c,x+2,y+7,12,3,activeSkin.accent);fillRect(c,x+(p.x<prev.x?1:13),y+6,2,4,'#303d50')}
-          else{fillRect(c,x+4,y+2,8,12,activeSkin.body);fillRect(c,x+6,y+2,4,12,activeSkin.accent);fillRect(c,x+6,y+(p.y<prev.y?1:13),4,2,'#303d50')}
-        }else{
-          const prev=list[i-1],next=list[i+1],horizontal=(prev.y===next.y)||(prev.x!==next.x&&prev.y!==next.y&&prev.x===p.x);
-          if(horizontal){fillRect(c,x+1,y+4,14,8,activeSkin.body);fillRect(c,x+1,y+7,14,3,activeSkin.accent)}
-          else{fillRect(c,x+4,y+1,8,14,activeSkin.body);fillRect(c,x+7,y+1,3,14,activeSkin.accent)}
-        }
-      })
+      list.forEach((p,i)=>drawRealSnake(c,p,i===0,i===list.length-1))
     }
     function drawFruit(c,p,kind='berry'){if(!p)return;let x=p.x*T,y=p.y*T;if(kind==='berry'){fillRect(c,x+4,y+5,9,9,'#e95d57');fillRect(c,x+6,y+3,6,3,'#f77d66');fillRect(c,x+8,y+1,3,3,'#8dc85c');fillRect(c,x+6,y+8,2,2,'#ffe7a0')}else{fillRect(c,x+5,y+5,7,8,'#f7c74d');fillRect(c,x+4,y+3,3,4,'#e58c45');fillRect(c,x+10,y+3,3,4,'#e58c45');fillRect(c,x+8,y+2,2,2,'#fff0aa')}}
     function drawBug(c,b){let x=b.x*T,y=b.y*T,col=b.type==='gold'?'#ffcd58':'#d5a5ff';fillRect(c,x+5,y+5,7,7,col);fillRect(c,x+6,y+3,5,2,col);fillRect(c,x+2,y+5,3,2,'#f0e5cc');fillRect(c,x+12,y+5,3,2,'#f0e5cc');fillRect(c,x+4,y+12,2,2,'#263222');fillRect(c,x+11,y+12,2,2,'#263222');fillRect(c,x+7,y+6,1,1,'#243023');fillRect(c,x+10,y+6,1,1,'#243023')}
