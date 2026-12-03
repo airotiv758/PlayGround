@@ -16,7 +16,7 @@
 .machine{filter:drop-shadow(0 8px 0 rgba(36,56,46,.12));animation:machine-arrive .55s cubic-bezier(.2,.9,.3,1)}.machine .egg-stack{animation:eggs-rattle 2.4s steps(3,end) infinite}.machine.crank{animation:machine-bounce .5s cubic-bezier(.4,0,.2,1)}.machine.crank .gacha-button{animation:button-press .25s steps(3,end)}
 .egg{animation:egg-intro .55s cubic-bezier(.2,.9,.3,1),egg-bounce 1.15s ease-in-out .55s infinite;filter:drop-shadow(0 12px 0 rgba(36,56,46,.16));cursor:pointer;transform-origin:50% 100%}.egg:hover{filter:drop-shadow(0 9px 0 rgba(36,56,46,.2));transform:translateY(-4px)}.egg.cracking{animation:egg-crack 1.15s steps(6,end) forwards}.egg.cracking:before,.egg.cracking:after{content:'';position:absolute;width:5px;height:34px;background:var(--paper);z-index:3;transform:rotate(28deg);left:48%;top:14px}.egg.cracking:after{transform:rotate(-31deg);left:52%;top:19px;opacity:.8}.egg-shell-left,.egg-shell-right{position:absolute;top:50%;width:62px;height:86px;overflow:hidden;border-radius:70px 70px 16px 16px;background:#f2eccd;box-shadow:inset -8px -8px #d8cfaa}.egg-shell-left{clip-path:polygon(0 0,56% 0,44% 22%,64% 40%,35% 60%,48% 78%,0 100%);transform:translate(-48%, -42%)}.egg-shell-right{clip-path:polygon(44% 0,100% 0,100% 100%,52% 78%,64% 60%,36% 40%,56% 22%);transform:translate(-52%, -42%)}.egg.cracking .egg-shell-left{animation:shell-left 1.05s .25s ease-out forwards}.egg.cracking .egg-shell-right{animation:shell-right 1.05s .25s ease-out forwards}
 .hatch-burst{position:absolute;z-index:8;left:50%;top:54%;width:8px;height:8px;animation:burst-ring .8s ease-out forwards}.hatch-burst i{position:absolute;width:7px;height:7px;background:var(--sun);box-shadow:14px -8px var(--lime),-14px 9px var(--coral),20px 13px var(--cream),-20px -13px var(--lime);animation:spark-spin .65s steps(5,end) forwards}
-.pixel-dino{z-index:5;transform-origin:50% 100%;animation:dino-arrive .72s cubic-bezier(.16,.9,.3,1),dino-walk 5.8s ease-in-out 1s infinite alternate}.pixel-dino svg{filter:drop-shadow(0 7px 0 rgba(36,56,46,.18));transition:transform .18s steps(3,end)}.pixel-dino:active svg{transform:translateY(5px) scale(.97)}.scene.has-pet .pixel-dino.stage-adolescent{transform:scale(1.08);transform-origin:bottom center}.scene.has-pet .pixel-dino.stage-adult{transform:scale(1.18);transform-origin:bottom center}.pixel-dino.happy svg{animation:dino-hop .55s steps(5,end)}.pixel-dino.resting{animation:dino-rest 2.4s ease-in-out infinite}.pixel-dino.sleepy svg{filter:brightness(.78) saturate(.8) drop-shadow(0 7px 0 rgba(36,56,46,.18))}.pixel-dino.sick svg{filter:grayscale(.35) sepia(.25) drop-shadow(0 7px 0 rgba(36,56,46,.18))}.pixel-dino.sick:after{content:'+';position:absolute;right:-2px;top:-8px;color:var(--coral);font:18px var(--pixel);animation:sick-pulse 1.2s steps(3,end) infinite}
+.pixel-dino{z-index:5;transform-origin:50% 100%;animation:dino-arrive .72s steps(5,end),dino-walk 5.8s steps(6,end) 1s infinite alternate}.pixel-dino svg{filter:drop-shadow(0 7px 0 rgba(36,56,46,.18));shape-rendering:crispEdges;overflow:visible}.pixel-dino .pixel-body{transform-origin:88px 112px;animation:pixel-idle 1.2s steps(2,end) infinite alternate}.pixel-dino .tail-pixels{transform-origin:48px 88px;animation:tail-wag 1s steps(2,end) infinite alternate}.pixel-dino:active svg{transform:translateY(5px) scale(.97)}.scene.has-pet .pixel-dino.stage-adolescent{transform:scale(1.08);transform-origin:bottom center}.scene.has-pet .pixel-dino.stage-adult{transform:scale(1.18);transform-origin:bottom center}.pixel-dino.happy svg{animation:dino-hop .55s steps(5,end)}.pixel-dino.resting{animation:dino-rest 2.4s ease-in-out infinite}.pixel-dino.sleepy svg{filter:brightness(.78) saturate(.8) drop-shadow(0 7px 0 rgba(36,56,46,.18))}.pixel-dino.sick svg{filter:grayscale(.35) sepia(.25) drop-shadow(0 7px 0 rgba(36,56,46,.18))}.pixel-dino.sick:after{content:'+';position:absolute;right:-2px;top:-8px;color:var(--coral);font:18px var(--pixel);animation:sick-pulse 1.2s steps(3,end) infinite}
 .thought{animation:thought-pop .38s cubic-bezier(.2,1.4,.4,1)}.toast-emoji{animation:toast-rise 1.05s cubic-bezier(.2,.7,.3,1) forwards}.snack.show{animation:snack-in .3s cubic-bezier(.2,1.4,.4,1)}
 /* Each care choice gets its own readable little performance. */
 .pixel-dino .eye-closed{display:none}.pixel-dino.action-rest .eye-open{display:none}.pixel-dino.action-rest .eye-closed{display:block}
@@ -29,6 +29,7 @@
 @keyframes sun-breathe{50%{box-shadow:0 0 0 9px rgba(241,215,136,.18)}}@keyframes cloud-drift{from{transform:translateX(-30px)}50%{transform:translateX(38px)}to{transform:translateX(-30px)}}@keyframes plant-sway{50%{transform:skewX(4deg)}}@keyframes machine-arrive{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes eggs-rattle{45%{transform:translateX(-2px) rotate(-1deg)}50%{transform:translateX(2px) rotate(1deg)}}@keyframes machine-bounce{35%{transform:translateY(5px) scale(.97)}70%{transform:translateY(-4px) scale(1.02)}}@keyframes button-press{50%{transform:translateY(6px)}}
 @keyframes egg-intro{from{opacity:0;transform:translateY(-130px) scale(.72) rotate(-8deg)}55%{transform:translateY(10px) scale(1.05) rotate(3deg)}75%{transform:translateY(-8px) scale(.98) rotate(-2deg)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes egg-bounce{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(2deg)}}@keyframes egg-crack{0%{transform:translateY(0) rotate(0)}15%{transform:translateY(-8px) rotate(-7deg)}28%{transform:translateY(3px) rotate(7deg)}42%{transform:translateY(-5px) rotate(-5deg)}58%{transform:translateY(2px) rotate(5deg)}72%{transform:scale(1.08) rotate(0);filter:brightness(1.2)}100%{opacity:0;transform:scale(.7) translateY(18px)}}@keyframes shell-left{to{opacity:0;transform:translate(-105%,8%) rotate(-28deg)}}@keyframes shell-right{to{opacity:0;transform:translate(8%,8%) rotate(28deg)}}@keyframes burst-ring{from{box-shadow:0 0 0 0 rgba(242,236,205,.9)}to{box-shadow:0 0 0 72px rgba(242,236,205,0)}}@keyframes spark-spin{to{transform:rotate(90deg) scale(1.6);opacity:0}}
 @keyframes dino-arrive{0%{opacity:0;transform:translateY(45px) scale(.55)}60%{opacity:1;transform:translateY(-10px) scale(1.08)}100%{transform:translateY(0) scale(1)}}@keyframes dino-walk{0%,100%{margin-left:-18px}48%{margin-left:22px}52%{margin-left:22px}96%{margin-left:-18px}}@keyframes dino-hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-16px) rotate(-3deg)}60%{transform:translateY(-5px) rotate(3deg)}}@keyframes dino-rest{0%,100%{transform:translateY(2px) rotate(0)}50%{transform:translateY(7px) rotate(-2deg)}}@keyframes sick-pulse{50%{opacity:.35;transform:scale(.8)}}@keyframes thought-pop{from{opacity:0;transform:translateY(8px) scale(.5)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes toast-rise{0%{opacity:0;transform:translateY(18px) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translateY(-85px) scale(1.15)}}@keyframes snack-in{from{opacity:0;transform:translate(-50%,14px) scale(.8)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes pixel-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes tail-wag{0%{transform:rotate(-3deg)}100%{transform:rotate(4deg)}}@keyframes dino-walk{0%,100%{margin-left:-14px}50%{margin-left:18px}}@keyframes care-chomp{0%,100%{transform:translateY(0)}25%,75%{transform:translateY(3px) scaleY(.96)}50%{transform:translateY(-2px)}}@keyframes care-play{0%,100%{transform:translateY(0)}25%,75%{transform:translateY(-6px)}50%{transform:translateY(-20px)}}@keyframes care-sleep{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}@keyframes care-medicine{0%,100%{transform:translateY(0)}25%,75%{transform:translateY(-3px)}50%{transform:translateY(2px)}}.pixel-dino.action-feed svg{animation:care-chomp .62s steps(1,end) 3;transform-origin:75% 62%}.pixel-dino.action-play svg{animation:care-play .58s steps(1,end) 3;transform-origin:50% 90%}.pixel-dino.action-rest svg{animation:care-sleep .9s steps(1,end) 2;transform-origin:50% 90%}.pixel-dino.action-medicine svg{animation:care-medicine .38s steps(1,end) 4;transform-origin:50% 70%}.pixel-dino.action-rest .tail-pixels{animation-duration:.9s;animation-direction:alternate-reverse}.pixel-dino.action-feed .tail-pixels,.pixel-dino.action-play .tail-pixels,.pixel-dino.action-medicine .tail-pixels{animation-duration:.3s}.pixel-dino .dino-mouth{shape-rendering:crispEdges}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 @media(max-width:760px){.app{padding:15px 12px 20px}.game-shell{padding:14px}.console{grid-template-columns:1fr}.screen-wrap{min-height:330px}.scene{min-height:288px}.side-panel{min-height:355px}.game-head{margin-bottom:12px}.headline{font-size:20px}.head-note{font-size:8px}.topbar{margin-bottom:13px}.brand-name{font-size:17px}.chip{display:none}.footer{font-size:8px}.actions{gap:7px}.action{font-size:10px;padding:9px 2px 7px}.side-panel{padding:13px}.machine{transform:scale(.88)}.machine.crank{animation:machine-bounce .45s}.screen-wrap{padding:7px}.scene.has-pet .pixel-dino{width:145px;height:128px}}
 @media(max-width:390px){.app{padding:10px 8px}.game-shell{padding:10px}.brand-sub{font-size:8px}.icon-button{font-size:9px;padding:8px}.headline{font-size:18px}.head-note{max-width:125px}.scene{min-height:270px}.screen-wrap{min-height:312px}.actions{grid-template-columns:repeat(4,1fr)}.action{font-size:9px}.stage-pill{padding:4px 5px;font-size:7px}}
@@ -36,7 +37,7 @@
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">Little Fossil Friends</div><div class="brand-sub">A POCKET-SIZED PREHISTORY</div></div></div><div class="top-right"><span class="chip">◉ &nbsp; SAVE DATA ON</span><button class="icon-button" id="soundToggle" aria-label="Toggle sound">♫ SOUND ON</button><button class="icon-button" id="resetButton" aria-label="Start a new adventure">↻ NEW</button></div></header>
+<header class="topbar"><div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">Little Fossil Friends</div><div class="brand-sub">A POCKET-SIZED PREHISTORY</div></div></div><div class="top-right"><span class="chip">◉ &nbsp; SAVE DATA ON</span><button class="icon-button" id="menuButton" aria-label="Return to main menu">⌂ MENU</button><button class="icon-button" id="soundToggle" aria-label="Toggle sound">♫ SOUND ON</button><button class="icon-button" id="resetButton" aria-label="Start a new adventure">↻ NEW</button></div></header>
 <main class="game-shell">
 <div class="game-head"><div><div class="eyebrow">FIELD STATION № 03</div><div class="headline">Your very own dino pal.</div></div><div class="head-note" id="dayLabel">A tiny world, in your pocket.<br>Take good care, ranger!</div></div>
 <div class="console">
@@ -59,7 +60,7 @@ const SPECIES={
  trike:{name:'TRICERATOPS',color:'#ce8b59',light:'#e5b674',dark:'#a86448',accent:'#f2deb0',emoji:'🦖',nick:'Trike'}
 };
 const $=s=>document.querySelector(s), scene=$('#scene'),content=$('#sceneContent'),panel=$('#sidePanel');
-const thresholds=[100,280];let state={phase:'welcome',species:null,petName:'',hunger:90,energy:90,joy:90,health:100,growth:0,stage:0,days:1,ageSeconds:0,last:Date.now(),sound:true};
+const thresholds=[100,280];let state={phase:'welcome',resumePhase:null,species:null,petName:'',hunger:90,energy:90,joy:90,health:100,growth:0,stage:0,days:1,ageSeconds:0,last:Date.now(),sound:true};
 let snackTimer, actionTimer, tickCount=0, activeAction=null;
 try{const saved=JSON.parse(localStorage.getItem('littleFossilSave'));if(saved&&saved.phase){state={...state,...saved};if(!['welcome','gacha','egg','pet'].includes(state.phase))state.phase='welcome';}}catch(e){}
 function save(){state.last=Date.now();try{localStorage.setItem('littleFossilSave',JSON.stringify(state));}catch(e){}}
@@ -68,14 +69,71 @@ function showSnack(text){const el=$('#snack');el.textContent=text;el.classList.a
 function beep(freq=440,duration=.06){if(!state.sound)return;try{const ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=freq;g.gain.setValueAtTime(.035,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+duration);o.onended=()=>ac.close();}catch(e){}}
 function randomSpecies(){return ['rex','apato','trike'][Math.floor(Math.random()*3)];}
 function machineHTML(){return `<div class="machine" id="machine"><div class="machine-top"></div><div class="machine-body"><div class="machine-window"><div class="egg-stack">🥚🥚🥚</div></div><div class="machine-label">DINO EGG CO.</div><div class="machine-slot"></div></div><button class="gacha-button" id="gachaButton" aria-label="Dispense a random egg"></button></div><div class="welcome-card" style="position:absolute;bottom:2%;left:0;right:0"><div class="welcome-title" style="font-size:14px">One egg, one new friend.</div><div class="welcome-copy" style="margin-bottom:3px">Press the golden button to turn the crank!</div></div>`;}
-function svgDino(key){const sp=SPECIES[key],ink=sp.dark;let head='';
-if(key==='rex')head=`<path d="M77 72Q69 47 84 34q14-12 30-2 12 7 8 21l17 10q8 5 1 12l-17 10q-16 4-29-4Z" fill="${sp.color}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/><path d="M82 48q8-11 20-9" fill="none" stroke="${sp.light}" stroke-width="5" stroke-linecap="round"/><path d="M124 67q8 4 14 0" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><path d="M138 62l5 4-5 3" fill="${sp.accent}"/>`;
-if(key==='apato')head=`<path d="M82 84Q85 61 74 47q-8-12 2-23 11-12 24-3 10 8 2 17-6 5-12 0l-2-4q-7 6-1 16l22 33Z" fill="${sp.color}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="99" cy="30" rx="17" ry="13" fill="${sp.color}" stroke="${ink}" stroke-width="5"/><path d="M107 38q9 3 14 1" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><path d="M115 39l4 2" stroke="${sp.accent}" stroke-width="3" stroke-linecap="round"/>`;
-if(key==='trike')head=`<path d="M76 78Q72 57 82 45q9-12 26-7 13 4 15 18l15 11q6 5 1 11l-17 10q-18 4-32-3Z" fill="${sp.color}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/><path d="M74 61Q66 39 83 30q17-9 30 3 12 11 3 28l-9 8Z" fill="${sp.accent}" stroke="${ink}" stroke-width="5"/><path d="M82 40l-12-16q-3-4-5 1l5 20M111 41l12-16q4-4 5 1l-4 21" fill="${sp.accent}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/><path d="M129 67l7 3-7 3" fill="${sp.accent}"/>`;
-const tail=key==='apato'?'M60 103Q35 118 15 103q17 2 24-20l24 5Z':'M57 103Q33 115 15 99q17 2 23-19l26 7Z';
-return `<svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${sp.name} dinosaur"><ellipse cx="80" cy="137" rx="48" ry="7" fill="rgba(36,56,46,.18)"/><path class="tail" d="${tail}" fill="${sp.color}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/><path d="M53 112q-5 17 2 22h17q5-4 0-7l-7-4 2-13M86 113q-3 16 4 21h17q5-4 0-7l-8-4 1-12" fill="${sp.dark}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/><ellipse cx="73" cy="96" rx="42" ry="33" fill="${sp.color}" stroke="${ink}" stroke-width="5"/><path d="M55 92q12-10 23-5M43 101q8 6 14 2" fill="none" stroke="${sp.light}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="85" r="4" fill="${sp.accent}" opacity=".8"/><circle cx="91" cy="101" r="3" fill="${sp.light}"/><g class="dino-head">${head}<g class="eye-open"><ellipse cx="110" cy="49" rx="7" ry="8" fill="#fff4d8"/><circle cx="113" cy="50" r="3.5" fill="#263a30"/><circle cx="114" cy="48" r="1.3" fill="#fff"/></g><path class="eye-closed" d="M104 51q7 5 13 0" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><circle cx="105" cy="65" r="4" fill="#df8169" opacity=".8"/></g></svg>`;}
+function svgDino(key){
+ const sp=SPECIES[key],sets={
+  rex:{eye:[18,5],mouth:[20,8],grid:[
+   '......................',
+   '..............kkk.....',
+   '.............kbbbk....',
+   '.............kbbbk....',
+   '..............bbbbkk..',
+   '..............bbbbbbk.',
+   '..............bbbbbbbk',
+   '......kkkkkkkkbbbbbbbk',
+   '..kkkbbbbbbbbbbbbbbbk..',
+   '.kbbbbbbbbbbbbbbbbkk...',
+   '..kkkbbbbbbbbbbbbk......',
+   '.....kkkbbbbbbkk.........',
+   '.......kbbk..kbbk........',
+   '.......kbbk..kbbk........',
+   '......kkk......kkk.......',
+   '......kkk......kkk.......'
+  ]},
+  apato:{eye:[18,2],mouth:[20,4],grid:[
+   '......................',
+   '................kkk...',
+   '...............kbbbk..',
+   '...............kbbbk..',
+   '................bbbbk.',
+   '..................bbbk.',
+   '..................bbbk.',
+   '...............kkkbbk..',
+   '......kkkkkkkkkbbbbk...',
+   '...kkkbbbbbbbbbbbbk....',
+   '..kbbbbbbbbbbbbbbbk.....',
+   '.kbbbbbbbbbbbbbbbk......',
+   '..kkkbbbbbbbbbbkkk......',
+   '.....kbbk...kbbk........',
+   '.....kbbk...kbbk........',
+   '....kkk.......kkk.......'
+  ]},
+  trike:{eye:[17,7],mouth:[20,9],grid:[
+   '......................',
+   '..............kk......',
+   '.............kaak.....',
+   '............kaaak......',
+   '...........kkaaaakk....',
+   '..........kkaaaakk.....',
+   '.........kkaaaakk......',
+   '........kkbbbbbbkk.....',
+   '.......kbbbbbbbbbbk....',
+   '......kbbbbbbbbbbbk....',
+   '..kkkkkbbbbbbbbbbbk....',
+   '.kbbbbbbbbbbbbbbbbk....',
+   '..kkkbbbbbbbbbbbbkk....',
+   '.....kbbk...kbbk........',
+   '.....kbbk...kbbk........',
+   '....kkk.......kkk.......'
+  ]}
+ };
+ const art=sets[key],cell=8,offset=0,palette={k:sp.dark,b:sp.color,h:sp.light,a:sp.accent};
+ const body=[],tail=[];
+ art.grid.forEach((row,y)=>[...row].forEach((ch,x)=>{if(!palette[ch])return;const block=`<rect x="${(x+offset)*cell}" y="${y*cell+8}" width="8" height="8" fill="${palette[ch]}"/>`;if(x<6)tail.push(block);else body.push(block);}));
+ const [ex,ey]=art.eye,[mx,my]=art.mouth;
+ return `<svg class="dino-art" viewBox="0 0 176 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${sp.name} pixel dinosaur" shape-rendering="crispEdges"><rect x="32" y="139" width="112" height="8" fill="rgba(36,56,46,.18)"/><g class="tail-pixels">${tail.join('')}</g><g class="pixel-body">${body.join('')}</g><g class="eye-open"><rect x="${ex*8+2}" y="${ey*8+10}" width="4" height="4" fill="#fff4d8"/><rect x="${ex*8+4}" y="${ey*8+12}" width="2" height="2" fill="#263a30"/></g><g class="eye-closed"><rect x="${ex*8}" y="${ey*8+15}" width="8" height="2" fill="${sp.dark}"/></g><g class="dino-mouth"><rect x="${mx*8}" y="${my*8+8}" width="8" height="2" fill="${sp.dark}"/><rect x="${mx*8+4}" y="${my*8+10}" width="4" height="2" fill="${sp.accent}"/></g></svg>`;
+}
 function render(){const phase=state.phase;
-$('#startCover').classList.toggle('hidden',phase!=='welcome');
+$('#startCover').classList.toggle('hidden',phase!=='welcome');$('#startButton').textContent=state.resumePhase?'▶  CONTINUE ADVENTURE':'▶  START ADVENTURE';
 $('#dayLabel').innerHTML=phase==='pet'?`DAY ${String(state.days).padStart(2,'0')} · ${state.stage===0?'HATCHLING':state.stage===1?'ADOLESCENT':'ADULT'}<br>Your dino needs you!`:phase==='egg'?'MYSTERY EGG<br>A tiny friend is waiting!':'A tiny world, in your pocket.<br>Take good care, ranger!';
 $('#logTag').textContent=`DAY ${String(state.days).padStart(2,'0')}`;
 $('#footerPet').textContent=phase==='egg'?'MYSTERY EGG':phase==='pet'?state.petName.toUpperCase():'NO DINO YET';
@@ -108,7 +166,8 @@ state.ageSeconds=(state.ageSeconds||0)+seconds;const quality=(state.hunger+state
 const newStage=state.growth>=thresholds[1]?2:state.growth>=thresholds[0]?1:0;if(newStage>state.stage){state.stage=newStage;beep(740,.2);setTimeout(()=>beep(930,.25),160);showSnack(newStage===1?`${state.petName} grew into an adolescent!`:`${state.petName} is all grown up!`);floatEmoji('🌟');}
 tickCount+=seconds;state.days=1+Math.floor((state.ageSeconds||0)/180);if(Math.floor(tickCount)%5===0){render();save();}}
 function setName(){const name=$('#nameInput').value.trim().slice(0,14);if(name)state.petName=name;$('#nameModal').classList.remove('show');render();save();}
-$('#startButton').addEventListener('click',()=>{state.phase='gacha';render();save();beep(500,.08);});
+$('#startButton').addEventListener('click',()=>{state.phase=state.resumePhase&&['gacha','egg','pet'].includes(state.resumePhase)?state.resumePhase:'gacha';state.resumePhase=null;render();save();beep(500,.08);});
+ $('#menuButton').addEventListener('click',()=>{if(state.phase==='welcome')return;state.resumePhase=state.phase;state.phase='welcome';activeAction=null;clearTimeout(actionTimer);$('#nameModal').classList.remove('show');render();save();});
 $('#scene').addEventListener('click',e=>{if(e.target.closest('#gachaButton')){const m=$('#machine');if(m){m.classList.add('crank');setTimeout(()=>dispense(),300);}}else if(e.target.closest('#egg'))hatch();else if(e.target.closest('#dinoSprite')&&state.phase==='pet'){state.joy=clamp(state.joy+3);floatEmoji('💚');render();save();}});
 $('#hatchButton').addEventListener('click',hatch);
 $('.actions').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)care(b.dataset.action);});
